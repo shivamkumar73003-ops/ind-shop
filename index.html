@@ -181,14 +181,24 @@ async function registerCustomer(){
 async function loginCustomer(){
   const email=document.getElementById("loginEmail").value.trim();
   const password=document.getElementById("loginPassword").value;
+
   try{
     const result=await auth.signInWithEmailAndPassword(email,password);
+
     if(!result.user.emailVerified){
       await auth.signOut();
       return message("पहले अपने Email को Verify करें।");
     }
-    message("Login सफल!");
-  }catch(e){message("Login नहीं हुआ: "+e.message);}
+
+    document.getElementById("accountInfo").textContent =
+      "Login: "+(result.user.email||"Customer");
+
+    showSection("account");
+    message("Login सफल! आपका Customer Dashboard खुल गया है।");
+
+  }catch(e){
+    message("Login नहीं हुआ: "+e.message);
+  }
 }
 
 async function googleLogin(){
