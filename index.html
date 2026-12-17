@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>IND SHOP - इंडियन शॉप</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#172554;color:white;padding:20px 15px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#dbeafe}
+main{max-width:900px;margin:auto;padding:15px}
+.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.card{background:white;padding:18px;border-radius:14px;box-shadow:0 2px 8px #0001}
+.card h3{margin-top:0}
+button{background:#1d4ed8;color:white;border:0;border-radius:9px;padding:12px;width:100%;font-size:15px;font-weight:bold}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>🛍️ IND SHOP</h1>
+<p>हर दुकान, हर सामान — एक ही जगह</p>
+</header>
+<main>
+<input class="search" placeholder="अपना पसंदीदा सामान खोजें...">
+<h2>आपका स्वागत है!</h2>
+<div class="grid">
+<div class="card"><h3>🛒 Customer</h3><p>सामान खरीदें और ऑर्डर देखें।</p><button>Customer Login</button></div>
+<div class="card"><h3>🏪 Seller</h3><p>अपनी दुकान जोड़ें और सामान बेचें।</p><button>Seller Registration</button></div>
+<div class="card"><h3>🚚 Delivery</h3><p>डिलीवरी ऑर्डर देखें।</p><button>Delivery Login</button></div>
+<div class="card"><h3>👑 Admin</h3><p>पूरे मार्केटप्लेस का नियंत्रण।</p><button>Admin Login</button></div>
+</div>
+</main>
+<footer>IND SHOP © 2026</footer>
+</body>
+</html>
