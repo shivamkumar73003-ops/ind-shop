@@ -406,14 +406,6 @@ auth.onAuthStateChanged(async user=>{
       });
     }
 
-    document.getElementById("accountInfo").textContent=
-      "Login: "+(user.email||"Google User");
-
-    showSection("account");
-
-  }catch(e){
-    message("अकाउंट जानकारी लोड नहीं हुई: "+e.message);
-  }
 });
 
     }
