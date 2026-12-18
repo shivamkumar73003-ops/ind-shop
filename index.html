@@ -333,19 +333,25 @@ async function logoutUser(){
 
 auth.getRedirectResult().catch(e=>message("Google Login त्रुटि: "+e.message));
 
+
 auth.onAuthStateChanged(async user=>{
   if(!user)return;
+
   const email=(user.email||"").toLowerCase();
+
   if(email===ADMIN_EMAIL){
     if(user.emailVerified){
+      document.getElementById("accountInfo").textContent="Admin: "+email;
       showSection("admin");
       await loadApplications();
     }
     return;
   }
+
   try{
     const ref=db.collection("users").doc(user.uid);
     const doc=await ref.get();
+
     if(!doc.exists){
       await ref.set({
         name:user.displayName||"Customer",
@@ -353,6 +359,18 @@ auth.onAuthStateChanged(async user=>{
         role:"customer",
         createdAt:firebase.firestore.FieldValue.serverTimestamp()
       });
+    }
+
+    document.getElementById("accountInfo").textContent=
+      "Login: "+(user.email||"Google User");
+
+    showSection("account");
+
+  }catch(e){
+    message("अकाउंट जानकारी लोड नहीं हुई: "+e.message);
+  }
+});
+
     }
     document.getElementById("accountInfo").textContent=
       "Login: "+(user.email||"Google User");
