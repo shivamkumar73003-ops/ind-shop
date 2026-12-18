@@ -198,8 +198,10 @@ function showSection(id){
   document.getElementById(id).classList.remove("hidden");
   document.getElementById("message").style.display="none";
 
-  if(id==="seller") loadSellerStatus();
-  if(id==="sellerDashboard") loadSellerDashboard();
+if(id==="sellerDashboard"){
+  loadSellerDashboard();
+  loadSellerProducts();
+}
 }
 function goHome(){showSection("welcome");}
 
