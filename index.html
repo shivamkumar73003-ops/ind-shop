@@ -428,6 +428,63 @@ async function addProduct(){
   }
 }
 
+async function loadSellerProducts(){
+
+  const user = auth.currentUser;
+  const box = document.getElementById("sellerProducts");
+
+  if(!user){
+    box.textContent = "पहले Login करें।";
+    return;
+  }
+
+  box.textContent = "Products लोड हो रहे हैं...";
+
+  try{
+
+    const snap = await db.collection("products")
+      .where("sellerId", "==", user.uid)
+      .get();
+
+    box.innerHTML = "";
+
+    if(snap.empty){
+      box.textContent = "अभी कोई Product नहीं है।";
+      return;
+    }
+
+    snap.forEach(doc => {
+
+      const p = doc.data();
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = p.name || "Product";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "कीमत: ₹" + (p.price ?? 0) +
+        " | Stock: " + (p.stock ?? 0) +
+        " | Category: " + (p.category || "");
+
+      const description = document.createElement("p");
+      description.textContent = p.description || "";
+
+      card.append(title, details, description);
+      box.append(card);
+
+    });
+
+  }catch(error){
+
+    box.textContent =
+      "Products लोड नहीं हुए: " + error.message;
+
+  }
+}
+
 async function loadSellerDashboard(){
   const user=auth.currentUser;
   const box=document.getElementById("sellerShopInfo");
