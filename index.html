@@ -309,19 +309,43 @@ async function loadSellerStatus(){
   }catch(e){box.textContent="स्थिति नहीं मिल सकी: "+e.message;}
 }
 
+
 async function loginAdmin(){
-  const email=document.getElementById("adminEmail").value.trim();
-  const password=document.getElementById("adminPassword").value;
-  if(email.toLowerCase()!==ADMIN_EMAIL)return message("यह Admin Email नहीं है।");
+
+  message("Admin Login चेक हो रहा है...");
+
+  const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+  const password = document.getElementById("adminPassword").value;
+
+  if(email !== ADMIN_EMAIL){
+    return message("Admin Email गलत है।");
+  }
+
+  if(!password){
+    return message("Password डालें।");
+  }
+
   try{
-    const result=await auth.signInWithEmailAndPassword(email,password);
+
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
     if(!result.user.emailVerified){
       await auth.signOut();
-      return message("Admin Email Verify होना जरूरी है।");
+      return message("पहले Admin Email Verify करें।");
     }
+
+    showSection("admin");
     await loadApplications();
-  }catch(e){message("Admin Login त्रुटि: "+e.message);}
+
+    message("Admin Login सफल!");
+
+  }catch(error){
+
+    message("Admin Login Error: " + error.message);
+
+  }
 }
+
 
 async function loadApplications(){
   const user=auth.currentUser;
