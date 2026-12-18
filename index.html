@@ -141,7 +141,7 @@ async function registerRole(role) {
   }
 
   if (!email || password.length &lt; 6 || !data.name || !data.phone ||
-      (role === "seller" &amp;&amp; (!data.shopName || !data.address || !data.category || !data.panNumber || !data.bankAccountNumber || !data.ifscCode))) {
+      (role === "seller" && (!data.shopName || !data.address || !data.category || !data.panNumber || !data.bankAccountNumber || !data.ifscCode))) {
     return msg("सभी आवश्यक फ़ील्ड भरें (Password कम से कम 6 अक्षर का हो)");
   }
 
