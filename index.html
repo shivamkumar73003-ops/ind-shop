@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -7,582 +6,147 @@
 <meta name="theme-color" content="#172554">
 <title>IND SHOP - इंडियन शॉप</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
-header{background:#172554;color:white;padding:22px 15px;text-align:center}
-header h1{margin:0;font-size:28px}
-header p{margin:7px 0 0;color:#dbeafe}
-main{max-width:700px;margin:auto;padding:16px}
-.card{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 8px #0001}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
-button{background:#1d4ed8;color:white;border:0;border-radius:9px;padding:13px;width:100%;font-size:15px;font-weight:bold;margin:6px 0;cursor:pointer}
-.secondary{background:#475569}
-.green{background:#15803d}
-.red{background:#b91c1c}
-.hidden{display:none}
-.small{font-size:13px;color:#64748b}
-#message{padding:12px;border-radius:9px;background:#e0f2fe;margin:12px 0;display:none}
-hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
-footer{text-align:center;padding:25px;color:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#172554;color:#fff;padding:18px 14px;text-align:center;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:27px}header p{margin:6px 0 0;color:#dbeafe}
+main{max-width:900px;margin:auto;padding:14px}.card{background:#fff;padding:17px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+textarea{min-height:75px;resize:vertical}button{background:#1d4ed8;color:#fff;border:0;border-radius:9px;padding:12px;width:100%;font-size:15px;font-weight:bold;margin:5px 0;cursor:pointer}
+button.secondary{background:#475569}button.green{background:#15803d}button.red{background:#b91c1c}button.orange{background:#c2410c}
+.hidden{display:none!important}.small{font-size:13px;color:#64748b}#message{padding:12px;border-radius:9px;background:#dbeafe;margin:10px 0;display:none;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.product,.order{border:1px solid #e2e8f0;border-radius:11px;padding:12px;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;min-width:120px}.pill{display:inline-block;background:#e0e7ff;color:#1e3a8a;border-radius:20px;padding:4px 9px;font-size:12px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}nav button{width:auto;flex:1;min-width:110px}
+hr{border:0;border-top:1px solid #e2e8f0;margin:17px 0}footer{text-align:center;padding:25px;color:#64748b}
+.price{font-size:20px;font-weight:bold;color:#166534}.muted{color:#64748b}.dangerText{color:#b91c1c}
 </style>
 </head>
 <body>
-
-<header>
-<h1>🛍️ IND SHOP</h1>
-<p>हर दुकान, हर सामान — एक ही जगह</p>
-</header>
-
+<header><h1>🛍️ IND SHOP</h1><p>हर दुकान, हर सामान — एक ही जगह</p></header>
 <main>
 <div id="message"></div>
 
 <section id="welcome">
-<div class="card">
-<h2>आपका स्वागत है!</h2>
-<p>IND SHOP पर खरीदारी और अपनी दुकान शुरू करें।</p>
-<button onclick="showSection('customer')">🛒 Customer Login / Registration</button>
-<button onclick="showSection('seller')">🏪 Seller Registration</button>
-<button onclick="showSection('admin')">👑 Admin Login</button>
-</div>
+ <div class="card"><h2>IND SHOP में आपका स्वागत है</h2><p>खरीदारी करें या अपनी दुकान शुरू करें।</p>
+ <div class="grid">
+  <button onclick="show('customerAuth')">🛒 Customer Login / Registration</button>
+  <button onclick="show('sellerAuth')">🏪 Seller Login / Registration</button>
+  <button onclick="show('deliveryAuth')">🚚 Delivery Partner</button>
+  <button onclick="show('adminAuth')">👑 Admin Login</button>
+ </div></div>
+ <div class="card"><h3>यहाँ क्या मिलेगा?</h3><p>ग्राहक सामान खरीद सकते हैं, दुकानदार अपने प्रोडक्ट बेच सकते हैं और डिलीवरी पार्टनर ऑर्डर पहुँचा सकते हैं।</p></div>
 </section>
 
-<section id="customer" class="hidden">
-<div class="card">
-<h2>Customer Account</h2>
-<input id="customerName" placeholder="आपका पूरा नाम">
-<input id="customerPhone" placeholder="मोबाइल नंबर">
-<input id="customerAddress" placeholder="पूरा पता">
-<input id="customerEmail" type="email" placeholder="Email">
-<input id="customerPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)">
-<button onclick="registerCustomer()">नया अकाउंट बनाएँ</button>
-<hr>
-<h3>पहले से अकाउंट है?</h3>
-<input id="loginEmail" type="email" placeholder="Email">
-<input id="loginPassword" type="password" placeholder="Password">
-<button onclick="loginCustomer()">Login करें</button>
-<button class="secondary" onclick="googleLogin()">Google से Login</button>
-<button class="secondary" onclick="resetPassword()">Password भूल गए?</button>
-<button class="secondary" onclick="goHome()">वापस जाएँ</button>
-</div>
-</section>
+<section id="customerAuth" class="hidden"><div class="card"><h2>Customer Account</h2>
+<h3>नया अकाउंट</h3><input id="cName" placeholder="पूरा नाम"><input id="cPhone" placeholder="मोबाइल नंबर"><textarea id="cAddress" placeholder="पूरा पता"></textarea><input id="cRegEmail" type="email" placeholder="Email"><input id="cRegPass" type="password" placeholder="Password (कम से कम 6 अक्षर)"><button onclick="registerRole('customer')">Customer अकाउंट बनाएँ</button>
+<hr><h3>पहले से अकाउंट है?</h3><input id="cEmail" type="email" placeholder="Email"><input id="cPass" type="password" placeholder="Password"><button onclick="login('cEmail','cPass')">Login करें</button><button class="secondary" onclick="resetPass('cEmail')">Password भूल गए?</button><button class="secondary" onclick="googleLogin()">Google से Login</button><button class="secondary" onclick="home()">वापस</button>
+</div></section>
 
-<section id="seller" class="hidden">
-<div class="card">
-<h2>🏪 Seller Registration</h2>
-<p class="small">पहले Customer अकाउंट से Login करें। उसके बाद दुकान का आवेदन भेजें।</p>
-<div id="sellerForm">
-<input id="shopName" placeholder="दुकान का नाम">
-<input id="ownerName" placeholder="दुकान मालिक का नाम">
-<input id="sellerPhone" placeholder="मोबाइल नंबर">
-<input id="shopAddress" placeholder="दुकान का पूरा पता">
-<select id="shopCategory">
-<option value="">दुकान की श्रेणी चुनें</option>
-<option>किराना</option>
-<option>कपड़े</option>
-<option>इलेक्ट्रॉनिक्स</option>
-<option>खाना और मिठाई</option>
-<option>आइसक्रीम</option>
-<option>अन्य</option>
-</select>
-<button onclick="applySeller()">Seller आवेदन भेजें</button>
-</div>
-<div id="sellerStatus"></div>
-<button class="secondary" onclick="goHome()">वापस जाएँ</button>
-</div>
-</section>
+<section id="sellerAuth" class="hidden"><div class="card"><h2>🏪 Seller Registration / Login</h2>
+<p class="small">Seller का अलग अकाउंट बनेगा। Admin की मंजूरी के बाद ही दुकान से बिक्री शुरू होगी।</p>
+<h3>नया Seller अकाउंट</h3><input id="sOwner" placeholder="दुकान मालिक का नाम"><input id="sShop" placeholder="दुकान का नाम"><input id="sPhone" placeholder="मोबाइल नंबर"><textarea id="sAddress" placeholder="दुकान का पूरा पता"></textarea><select id="sCategory"><option value="">दुकान की श्रेणी</option><option>किराना</option><option>कपड़े</option><option>इलेक्ट्रॉनिक्स</option><option>खाना और मिठाई</option><option>आइसक्रीम</option><option>अन्य</option></select><input id="sRegEmail" type="email" placeholder="Email"><input id="sRegPass" type="password" placeholder="Password"><button onclick="registerRole('seller')">Seller अकाउंट बनाएँ और आवेदन भेजें</button>
+<hr><h3>Seller Login</h3><input id="sEmail" type="email" placeholder="Email"><input id="sPass" type="password" placeholder="Password"><button onclick="login('sEmail','sPass')">Seller Login</button><button class="secondary" onclick="resetPass('sEmail')">Password भूल गए?</button><button class="secondary" onclick="home()">वापस</button>
+<div id="sellerAuthStatus" class="small"></div></div></section>
 
-<section id="admin" class="hidden">
-<div class="card">
-<h2>👑 Admin Panel</h2>
-<input id="adminEmail" type="email" placeholder="Admin Email">
-<input id="adminPassword" type="password" placeholder="Password">
-<button onclick="loginAdmin()">Admin Login</button>
-<div id="adminPanel" class="hidden">
-<hr>
-<h3>Seller Applications</h3>
-<div id="applications">आवेदन लोड हो रहे हैं...</div>
-</div>
-<button class="secondary" onclick="goHome()">वापस जाएँ</button>
-</div>
-</section>
+<section id="deliveryAuth" class="hidden"><div class="card"><h2>🚚 Delivery Partner</h2><p class="small">अकाउंट बनने के बाद Admin की मंजूरी जरूरी है।</p>
+<h3>नया अकाउंट</h3><input id="dName" placeholder="पूरा नाम"><input id="dPhone" placeholder="मोबाइल नंबर"><textarea id="dAddress" placeholder="पूरा पता"></textarea><input id="dRegEmail" type="email" placeholder="Email"><input id="dRegPass" type="password" placeholder="Password"><button onclick="registerRole('delivery')">Delivery अकाउंट बनाएँ</button>
+<hr><h3>Login</h3><input id="dEmail" type="email" placeholder="Email"><input id="dPass" type="password" placeholder="Password"><button onclick="login('dEmail','dPass')">Delivery Login</button><button class="secondary" onclick="resetPass('dEmail')">Password भूल गए?</button><button class="secondary" onclick="home()">वापस</button>
+</div></section>
 
-<section id="account" class="hidden">
-<div class="card">
-<h2>आपका अकाउंट</h2>
-<p id="accountInfo"></p>
+<section id="adminAuth" class="hidden"><div class="card"><h2>👑 Admin Login</h2><input id="aEmail" type="email" placeholder="Admin Email"><input id="aPass" type="password" placeholder="Password"><button onclick="adminLogin()">Admin Login</button><button class="secondary" onclick="home()">वापस</button></div></section>
 
-<button onclick="showSection('seller')">
-🏪 Seller Registration
-</button>
+<section id="customerDash" class="hidden"><div class="card"><h2>🛒 Customer Dashboard</h2><p id="customerWelcome"></p><nav><button onclick="customerTab('shopTab')">Shop</button><button onclick="customerTab('cartTab')">Cart (<span id="cartCount">0</span>)</button><button onclick="customerTab('myOrdersTab')">मेरे ऑर्डर</button><button onclick="customerTab('profileTab')">Profile</button></nav>
+<div id="shopTab"><input id="productSearch" placeholder="सामान खोजें..." oninput="renderShop()"><select id="categoryFilter" onchange="renderShop()"><option value="">सभी Category</option><option>किराना</option><option>कपड़े</option><option>इलेक्ट्रॉनिक्स</option><option>खाना और मिठाई</option><option>आइसक्रीम</option><option>अन्य</option></select><div id="shopProducts">प्रोडक्ट लोड हो रहे हैं...</div></div>
+<div id="cartTab" class="hidden"><h3>आपका Cart</h3><div id="cartItems"></div><div id="cartTotal"></div><textarea id="orderAddress" placeholder="डिलीवरी का पता"></textarea><button class="green" onclick="placeOrder()">Cash on Delivery से ऑर्डर करें</button></div>
+<div id="myOrdersTab" class="hidden"><h3>ऑर्डर हिस्ट्री</h3><div id="customerOrders"></div></div>
+<div id="profileTab" class="hidden"><h3>Profile</h3><p id="profileDetails"></p><button class="secondary" onclick="logout()">Logout</button></div>
+<button class="red" onclick="logout()">Logout</button></div></section>
 
-<button class="green" onclick="showSection('sellerDashboard')">
-🏪 Seller Dashboard खोलें
-</button>
+<section id="sellerDash" class="hidden"><div class="card"><h2>🏪 Seller Dashboard</h2><p id="sellerStatus"></p><div id="sellerWork" class="hidden">
+<nav><button onclick="sellerTab('sellerProductsTab')">मेरे Products</button><button onclick="sellerTab('addProductTab')">नया Product</button><button onclick="sellerTab('sellerOrdersTab')">Orders</button><button onclick="sellerTab('shopProfileTab')">दुकान</button></nav>
+<div id="sellerProductsTab"><h3>मेरे Products</h3><div id="myProducts"></div></div>
+<div id="addProductTab" class="hidden"><h3>नया Product जोड़ें</h3><input id="pName" placeholder="Product का नाम"><input id="pPrice" type="number" min="1" placeholder="कीमत ₹"><input id="pStock" type="number" min="0" placeholder="Stock"><input id="pCategory" placeholder="Category"><textarea id="pDesc" placeholder="Product की जानकारी"></textarea><button onclick="addProduct()">Product Upload करें</button></div>
+<div id="sellerOrdersTab" class="hidden"><h3>मेरे Orders</h3><div id="sellerOrders"></div></div>
+<div id="shopProfileTab" class="hidden"><h3>दुकान की जानकारी</h3><div id="shopDetails"></div></div></div><button class="red" onclick="logout()">Logout</button></div></section>
 
-<button class="red" onclick="logoutUser()">
-Logout
-</button>
+<section id="deliveryDash" class="hidden"><div class="card"><h2>🚚 Delivery Dashboard</h2><p id="deliveryStatus"></p><div id="deliveryWork" class="hidden"><h3>मुझे दिए गए Orders</h3><div id="deliveryOrders"></div></div><button class="red" onclick="logout()">Logout</button></div></section>
 
-</div>
-</section>
-<section id="sellerDashboard" class="hidden">
-  <div class="card">
-    <h2>🏪 Seller Dashboard</h2>
-
-    <div id="sellerShopInfo">
-      दुकान की जानकारी लोड हो रही है...
-    </div>
-
-    <hr>
-
-    <h3>📦 आपके प्रोडक्ट</h3>
-    <div id="sellerProducts">
-      अभी कोई प्रोडक्ट नहीं है।
-    </div>
-<hr>
-
-<h3>➕ नया Product जोड़ें</h3>
-
-<input id="productName" placeholder="Product का नाम">
-
-<input id="productPrice" type="number" placeholder="Product की कीमत">
-
-<input id="productStock" type="number" placeholder="कितना Stock उपलब्ध है">
-
-<input id="productCategory" placeholder="Product की Category">
-
-<input id="productDescription" placeholder="Product की जानकारी">
-
-<button onclick="addProduct()">
-  Product Upload करें
-</button>
-    <button onclick="showSection('account')">
-      वापस जाएँ
-    </button>
-  </div>
-</section>
-</main>
-
-<footer>IND SHOP © 2026</footer>
+<section id="adminDash" class="hidden"><div class="card"><h2>👑 Super Admin Dashboard</h2><p id="adminWelcome"></p><nav><button onclick="adminTab('sellerAppsTab')">Seller आवेदन</button><button onclick="adminTab('deliveryAppsTab')">Delivery आवेदन</button><button onclick="adminTab('allProductsTab')">Products</button><button onclick="adminTab('allOrdersTab')">Orders</button><button onclick="adminTab('allUsersTab')">Users</button></nav>
+<div id="sellerAppsTab"><h3>Seller Applications</h3><div id="sellerApplications"></div></div>
+<div id="deliveryAppsTab" class="hidden"><h3>Delivery Applications</h3><div id="deliveryApplications"></div></div>
+<div id="allProductsTab" class="hidden"><h3>सभी Products</h3><div id="adminProducts"></div></div>
+<div id="allOrdersTab" class="hidden"><h3>सभी Orders</h3><div id="adminOrders"></div></div>
+<div id="allUsersTab" class="hidden"><h3>Users</h3><div id="adminUsers"></div></div>
+<button class="red" onclick="logout()">Logout</button></div></section>
+</main><footer>IND SHOP © 2026</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAYLzdUqivxliAvM9Cyf4s0zn0XVwihEzU",
-  authDomain: "ind-shop-e1f18.firebaseapp.com",
-  projectId: "ind-shop-e1f18",
-  storageBucket: "ind-shop-e1f18.firebasestorage.app",
-  messagingSenderId: "691222678733",
-  appId: "1:691222678733:web:ff3465a25f104ccde16d84"
-};
-
+const firebaseConfig={apiKey:"AIzaSyAYLzdUqivxliAvM9Cyf4s0zn0XVwihEzU",authDomain:"ind-shop-e1f18.firebaseapp.com",projectId:"ind-shop-e1f18",storageBucket:"ind-shop-e1f18.firebasestorage.app",messagingSenderId:"691222678733",appId:"1:691222678733:web:ff3465a25f104ccde16d84"};
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-const ADMIN_EMAIL = "shivamkumar73003@gmail.com";
-
-function message(text){
-  const box=document.getElementById("message");
-  box.textContent=text;
-  box.style.display="block";
-  window.scrollTo({top:0,behavior:"smooth"});
+const auth=firebase.auth(),db=firebase.firestore();
+const ADMIN_EMAIL="shivamkumar73003@gmail.com";
+let currentProfile=null,productsCache=[],cart={};
+const $=id=>document.getElementById(id);
+function msg(t){$("message").textContent=t;$("message").style.display="block";window.scrollTo({top:0,behavior:"smooth"});}
+function hideAll(){["welcome","customerAuth","sellerAuth","deliveryAuth","adminAuth","customerDash","sellerDash","deliveryDash","adminDash"].forEach(x=>$(x).classList.add("hidden"));}
+function show(id){hideAll();$(id).classList.remove("hidden");$("message").style.display="none";window.scrollTo(0,0);}
+function home(){show("welcome")}
+function val(id){return $(id).value.trim()}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dateText(ts){try{return ts&&ts.toDate?ts.toDate().toLocaleString("hi-IN"):"";}catch(e){return "";}}
+async function registerRole(role){
+ let email="",password="",data={role,createdAt:firebase.firestore.FieldValue.serverTimestamp(),status:role==="customer"?"active":"pending"};
+ if(role==="customer"){email=val("cRegEmail");password=$("cRegPass").value;data.name=val("cName");data.phone=val("cPhone");data.address=val("cAddress");}
+ if(role==="seller"){email=val("sRegEmail");password=$("sRegPass").value;data.name=val("sOwner");data.shopName=val("sShop");data.phone=val("sPhone");data.address=val("sAddress");data.category=val("sCategory");}
+ if(role==="delivery"){email=val("dRegEmail");password=$("dRegPass").value;data.name=val("dName");data.phone=val("dPhone");data.address=val("dAddress");}
+ if(!email||password.length<6||!data.name||!data.phone||(role==="seller"&&(!data.shopName||!data.address||!data.category))||(role==="customer"&&!data.address)||(role==="delivery"&&!data.address))return msg("सभी जानकारी भरें। Password कम से कम 6 अक्षर का हो।");
+ try{const cr=await auth.createUserWithEmailAndPassword(email,password);await db.collection("users").doc(cr.user.uid).set({...data,email:email.toLowerCase()});if(role==="seller")await db.collection("sellerApplications").doc(cr.user.uid).set({...data,ownerId:cr.user.uid,email:email.toLowerCase()});if(role==="delivery")await db.collection("deliveryApplications").doc(cr.user.uid).set({...data,ownerId:cr.user.uid,email:email.toLowerCase()});await cr.user.sendEmailVerification();await auth.signOut();msg("अकाउंट बन गया। Email verify करें, फिर Login करें। आवेदन Admin की मंजूरी के लिए भेज दिया गया है।");}
+ catch(e){msg("Registration त्रुटि: "+e.message);}
 }
-function showSection(id){
-  ["welcome","customer","seller","admin","account","sellerDashboard"].forEach(x=>{
-    document.getElementById(x).classList.add("hidden");
-  });
-
-  document.getElementById(id).classList.remove("hidden");
-  document.getElementById("message").style.display="none";
-
-if(id==="sellerDashboard"){
-  loadSellerDashboard();
-  loadSellerProducts();
-}
-}
-function goHome(){showSection("welcome");}
-
-async function registerCustomer(){
-  const name=document.getElementById("customerName").value.trim();
-  const phone=document.getElementById("customerPhone").value.trim();
-  const address=document.getElementById("customerAddress").value.trim();
-  const email=document.getElementById("customerEmail").value.trim();
-  const password=document.getElementById("customerPassword").value;
-
-  if(!name||!phone||!address||!email||password.length<6){
-    return message("सभी जानकारी भरें। Password कम से कम 6 अक्षर का होना चाहिए।");
-  }
-
-  try{
-    const result=await auth.createUserWithEmailAndPassword(email,password);
-    await db.collection("users").doc(result.user.uid).set({
-      name,phone,address,email,role:"customer",
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    await result.user.sendEmailVerification();
-    await auth.signOut();
-    message("अकाउंट बन गया! अपने Email में Verification Link खोलें। फिर Login करें।");
-    showSection("customer");
-  }catch(e){message("त्रुटि: "+e.message);}
-}
-
-async function loginCustomer(){
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
-
-  try{
-    const result=await auth.signInWithEmailAndPassword(email,password);
-
-    if(!result.user.emailVerified){
-      await auth.signOut();
-      return message("पहले अपने Email को Verify करें।");
-    }
-
-    document.getElementById("accountInfo").textContent =
-      "Login: "+(result.user.email||"Customer");
-
-    showSection("account");
-    message("Login सफल! आपका Customer Dashboard खुल गया है।");
-
-  }catch(e){
-    message("Login नहीं हुआ: "+e.message);
-  }
-}
-
-async function googleLogin(){
-  try{
-    const provider=new firebase.auth.GoogleAuthProvider();
-    await auth.signInWithRedirect(provider);
-  }catch(e){message("Google Login त्रुटि: "+e.message);}
-}
-
-async function resetPassword(){
-  const email=document.getElementById("loginEmail").value.trim();
-  if(!email)return message("पहले Email लिखें।");
-  try{
-    await auth.sendPasswordResetEmail(email);
-    message("Password Reset Link आपके Email पर भेज दिया गया है।");
-  }catch(e){message(e.message);}
-}
-
-async function applySeller(){
-  const user=auth.currentUser;
-  if(!user)return message("पहले Customer Login करें।");
-  if(!user.emailVerified)return message("पहले अपना Email Verify करें।");
-
-  const shopName=document.getElementById("shopName").value.trim();
-  const ownerName=document.getElementById("ownerName").value.trim();
-  const phone=document.getElementById("sellerPhone").value.trim();
-  const address=document.getElementById("shopAddress").value.trim();
-  const category=document.getElementById("shopCategory").value;
-
-  if(!shopName||!ownerName||!phone||!address||!category){
-    return message("दुकान की सभी जानकारी भरें।");
-  }
-
-  try{
-    const ref=db.collection("sellerApplications").doc(user.uid);
-    const old=await ref.get();
-    if(old.exists)return message("आपका आवेदन पहले से जमा है। उसकी स्थिति नीचे देखें।");
-    await ref.set({
-      ownerId:user.uid,shopName,ownerName,phone,address,category,
-      status:"pending",
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    message("आपका Seller आवेदन सफलतापूर्वक भेज दिया गया है!");
-    loadSellerStatus();
-  }catch(e){message("आवेदन जमा नहीं हुआ: "+e.message);}
-}
-
-async function loadSellerStatus(){
-  const user=auth.currentUser;
-  const box=document.getElementById("sellerStatus");
-  if(!user){box.textContent="Seller आवेदन के लिए पहले Login करें।";return;}
-  try{
-    const doc=await db.collection("sellerApplications").doc(user.uid).get();
-    if(!doc.exists){box.textContent="अभी आपने आवेदन नहीं भेजा है।";return;}
-    const data=doc.data();
-    box.textContent="आपके आवेदन की स्थिति: "+data.status;
-  }catch(e){box.textContent="स्थिति नहीं मिल सकी: "+e.message;}
-}
-
-
-async function loginAdmin(){
-
-  message("Admin Login चेक हो रहा है...");
-
-  const email = document.getElementById("adminEmail").value.trim().toLowerCase();
-  const password = document.getElementById("adminPassword").value;
-
-  if(email !== ADMIN_EMAIL){
-    return message("Admin Email गलत है।");
-  }
-
-  if(!password){
-    return message("Password डालें।");
-  }
-
-  try{
-
-    const result = await auth.signInWithEmailAndPassword(email, password);
-
-    if(!result.user.emailVerified){
-      await auth.signOut();
-      return message("पहले Admin Email Verify करें।");
-    }
-
-    showSection("admin");
-    await loadApplications();
-
-    message("Admin Login सफल!");
-
-  }catch(error){
-
-    message("Admin Login Error: " + error.message);
-
-  }
-}
-
-
-async function loadApplications(){
-  const user=auth.currentUser;
-  if(!user||user.email.toLowerCase()!==ADMIN_EMAIL||!user.emailVerified){
-    return message("Admin अनुमति नहीं मिली।");
-  }
-  try{
-    const snap=await db.collection("sellerApplications").get();
-    const box=document.getElementById("applications");
-    box.innerHTML="";
-    document.getElementById("adminPanel").classList.remove("hidden");
-    if(snap.empty){box.textContent="अभी कोई आवेदन नहीं है।";return;}
-    snap.forEach(doc=>{
-      const d=doc.data();
-      const card=document.createElement("div");
-      card.className="card";
-      const title=document.createElement("h3");
-      title.textContent=d.shopName||"दुकान";
-      const info=document.createElement("p");
-      info.textContent="मालिक: "+(d.ownerName||"")+" | मोबाइल: "+(d.phone||"")+" | श्रेणी: "+(d.category||"")+" | स्थिति: "+(d.status||"");
-      card.append(title,info);
-      if(d.status==="pending"){
-        const approve=document.createElement("button");
-        approve.className="green";
-        approve.textContent="आवेदन स्वीकार करें";
-        approve.onclick=()=>updateApplication(doc.id,d,true);
-        const reject=document.createElement("button");
-        reject.className="red";
-        reject.textContent="आवेदन अस्वीकार करें";
-        reject.onclick=()=>updateApplication(doc.id,d,false);
-        card.append(approve,reject);
-      }
-      box.append(card);
-    });
-  }catch(e){message("आवेदन लोड नहीं हुए: "+e.message);}
-}
-
-async function updateApplication(id,d,approved){
-  try{
-    if(approved){
-      await db.collection("shops").doc(id).set({
-        ownerId:d.ownerId,shopName:d.shopName,ownerName:d.ownerName,
-        phone:d.phone,address:d.address,category:d.category,
-        status:"approved",
-        createdAt:firebase.firestore.FieldValue.serverTimestamp()
-      });
-    }
-    await db.collection("sellerApplications").doc(id).update({
-      status:approved?"approved":"rejected"
-    });
-    message(approved?"Seller आवेदन स्वीकार हो गया।":"Seller आवेदन अस्वीकार हो गया।");
-    await loadApplications();
-  }catch(e){message("स्थिति अपडेट नहीं हुई: "+e.message);}
-}
-  
-async function addProduct(){
-
-  const user = auth.currentUser;
-
-  if(!user){
-    return message("पहले Login करें।");
-  }
-
-  const name = document.getElementById("productName").value.trim();
-  const price = Number(document.getElementById("productPrice").value);
-  const stock = Number(document.getElementById("productStock").value);
-  const category = document.getElementById("productCategory").value.trim();
-  const description = document.getElementById("productDescription").value.trim();
-
-  if(!name || !category || !description || price <= 0 || stock < 0){
-    return message("Product की सभी जानकारी सही भरें।");
-  }
-
-  try{
-
-    const shop = await db.collection("shops").doc(user.uid).get();
-
-    if(!shop.exists || shop.data().status !== "approved"){
-      return message("आपकी दुकान अभी Approved नहीं है।");
-    }
-
-    await db.collection("products").add({
-      sellerId: user.uid,
-      shopName: shop.data().shopName,
-      name: name,
-      price: price,
-      stock: stock,
-      category: category,
-      description: description,
-      status: "active",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    message("Product सफलतापूर्वक सेव हो गया!");
-
-    document.getElementById("productName").value = "";
-    document.getElementById("productPrice").value = "";
-    document.getElementById("productStock").value = "";
-    document.getElementById("productCategory").value = "";
-    document.getElementById("productDescription").value = "";
-
-    loadSellerProducts();
-
-  }catch(error){
-    message("Product सेव नहीं हुआ: " + error.message);
-  }
-}
-
-async function loadSellerProducts(){
-
-  const user = auth.currentUser;
-  const box = document.getElementById("sellerProducts");
-
-  if(!user){
-    box.textContent = "पहले Login करें।";
-    return;
-  }
-
-  box.textContent = "Products लोड हो रहे हैं...";
-
-  try{
-
-    const snap = await db.collection("products")
-      .where("sellerId", "==", user.uid)
-      .get();
-
-    box.innerHTML = "";
-
-    if(snap.empty){
-      box.textContent = "अभी कोई Product नहीं है।";
-      return;
-    }
-
-    snap.forEach(doc => {
-
-      const p = doc.data();
-
-      const card = document.createElement("div");
-      card.className = "card";
-
-      const title = document.createElement("h3");
-      title.textContent = p.name || "Product";
-
-      const details = document.createElement("p");
-      details.textContent =
-        "कीमत: ₹" + (p.price ?? 0) +
-        " | Stock: " + (p.stock ?? 0) +
-        " | Category: " + (p.category || "");
-
-      const description = document.createElement("p");
-      description.textContent = p.description || "";
-
-      card.append(title, details, description);
-      box.append(card);
-
-    });
-
-  }catch(error){
-
-    box.textContent =
-      "Products लोड नहीं हुए: " + error.message;
-
-  }
-}
-
-async function loadSellerDashboard(){
-  const user=auth.currentUser;
-  const box=document.getElementById("sellerShopInfo");
-
-  if(!user){
-    box.textContent="पहले Login करें।";
-    return;
-  }
-
-  box.textContent="दुकान की जानकारी लोड हो रही है...";
-
-  try{
-    const doc=await db.collection("shops").doc(user.uid).get();
-
-    if(!doc.exists){
-      box.textContent="आपकी दुकान की जानकारी नहीं मिली। Admin से संपर्क करें।";
-      return;
-    }
-
-    const shop=doc.data();
-
-    box.textContent=
-      "दुकान: "+(shop.shopName||"")+
-      "\nमालिक: "+(shop.ownerName||"")+
-      "\nमोबाइल: "+(shop.phone||"")+
-      "\nपता: "+(shop.address||"")+
-      "\nश्रेणी: "+(shop.category||"")+
-      "\nस्थिति: "+(shop.status||"");
-  }catch(e){
-    box.textContent="जानकारी लोड नहीं हुई: "+e.message;
-  }
-}
-async function logoutUser(){
-  try{await auth.signOut();message("Logout हो गया।");}
-  catch(e){message(e.message);}
-}
-
-auth.getRedirectResult().catch(e=>message("Google Login त्रुटि: "+e.message));
-
-
-auth.onAuthStateChanged(async user=>{
-  if(!user)return;
-
-  const email=(user.email||"").toLowerCase();
-
-  if(email===ADMIN_EMAIL){
-    if(user.emailVerified){
-      document.getElementById("accountInfo").textContent="Admin: "+email;
-      showSection("admin");
-      await loadApplications();
-    }
-    return;
-  }
-
-  try{
-    const ref=db.collection("users").doc(user.uid);
-    const doc=await ref.get();
-
-    if(!doc.exists){
-      await ref.set({
-        name:user.displayName||"Customer",
-        email:user.email||"",
-        role:"customer",
-        createdAt:firebase.firestore.FieldValue.serverTimestamp()
-      });
-    }
-
-    document.getElementById("accountInfo").textContent=
-      "Login: "+(user.email||"Google User");
-    showSection("account");
-  }catch(e){message("अकाउंट जानकारी लोड नहीं हुई: "+e.message);}
-});
+async function login(emailId,passId){try{const r=await auth.signInWithEmailAndPassword(val(emailId),$(passId).value);if(!r.user.emailVerified){await auth.signOut();return msg("पहले Email verification link खोलकर Email verify करें।");}await routeUser(r.user);}catch(e){msg("Login त्रुटि: "+e.message);}}
+async function adminLogin(){if(val("aEmail").toLowerCase()!==ADMIN_EMAIL)return msg("Admin Email गलत है।");if(!$("aPass").value)return msg("Password डालें।");try{const r=await auth.signInWithEmailAndPassword(val("aEmail"),$("aPass").value);if(!r.user.emailVerified){await auth.signOut();return msg("पहले Admin Email verify करें।");}await routeUser(r.user);}catch(e){msg("Admin Login त्रुटि: "+e.message);}}
+async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){msg("Google Login त्रुटि: "+e.message);}}
+async function resetPass(id){if(!val(id))return msg("पहले Email लिखें।");try{await auth.sendPasswordResetEmail(val(id));msg("Password reset link Email पर भेज दिया गया है।");}catch(e){msg(e.message);}}
+async function routeUser(user){if(!user)return;try{if(!user.emailVerified)return; if(user.email.toLowerCase()===ADMIN_EMAIL){show("adminDash");$("adminWelcome").textContent="Admin: "+user.email;await loadAdmin();return;}
+ const ref=db.collection("users").doc(user.uid),snap=await ref.get();if(!snap.exists)return msg("User profile नहीं मिला। Admin से संपर्क करें।");currentProfile=snap.data();
+ if(currentProfile.role==="seller"){show("sellerDash");await loadSeller();}
+ else if(currentProfile.role==="delivery"){show("deliveryDash");await loadDelivery();}
+ else{show("customerDash");$("customerWelcome").textContent="नमस्ते, "+(currentProfile.name||user.email);$("profileDetails").textContent=(currentProfile.name||"")+" | "+(currentProfile.phone||"")+" | "+(currentProfile.email||user.email);$("orderAddress").value=currentProfile.address||"";await loadShop();await loadCustomerOrders();}
+ }catch(e){msg("Dashboard खुलने में त्रुटि: "+e.message);}}
+function customerTab(id){["shopTab","cartTab","myOrdersTab","profileTab"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");if(id==="cartTab")renderCart();}
+function sellerTab(id){["sellerProductsTab","addProductTab","sellerOrdersTab","shopProfileTab"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");}
+function adminTab(id){["sellerAppsTab","deliveryAppsTab","allProductsTab","allOrdersTab","allUsersTab"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");}
+async function loadShop(){try{const s=await db.collection("products").where("status","==","active").get();productsCache=s.docs.map(d=>({id:d.id,...d.data()}));renderShop();}catch(e){$("shopProducts").textContent="Products नहीं लोड हुए: "+e.message;}}
+function renderShop(){const q=val("productSearch").toLowerCase(),cat=val("categoryFilter");const list=productsCache.filter(p=>(!q||(p.name||"").toLowerCase().includes(q)||(p.description||"").toLowerCase().includes(q))&&(!cat||p.category===cat));$("shopProducts").innerHTML=list.length?list.map(p=>`<div class="product"><h3>${safe(p.name)}</h3><div class="price">₹${safe(p.price)}</div><p>${safe(p.description)}</p><p class="small">${safe(p.category)} · उपलब्ध Stock: ${safe(p.stock)}</p><button onclick="addToCart('${p.id}')">Cart में जोड़ें</button></div>`).join(""):"अभी कोई Product उपलब्ध नहीं है।";}
+function addToCart(id){const p=productsCache.find(x=>x.id===id);if(!p)return;if((cart[id]||0)>=Number(p.stock||0))return msg("इतना Stock उपलब्ध नहीं है।");cart[id]=(cart[id]||0)+1;$("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);msg("Product Cart में जोड़ दिया गया।");}
+function renderCart(){const ids=Object.keys(cart);let total=0;$("cartItems").innerHTML=ids.length?ids.map(id=>{const p=productsCache.find(x=>x.id===id);if(!p)return"";const line=Number(p.price)*cart[id];total+=line;return `<div class="product"><b>${safe(p.name)}</b><p>₹${p.price} × ${cart[id]} = ₹${line}</p><div class="row"><button class="secondary" onclick="changeQty('${id}',-1)">−</button><button onclick="changeQty('${id}',1)">+</button><button class="red" onclick="removeCart('${id}')">हटाएँ</button></div></div>`}).join(""):"Cart खाली है।";$("cartTotal").innerHTML="<h3>कुल: ₹"+total+"</h3>";}
+function changeQty(id,n){const p=productsCache.find(x=>x.id===id);cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];else if(cart[id]>Number(p?.stock||0))cart[id]=Number(p.stock||0);$("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderCart();}
+function removeCart(id){delete cart[id];$("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderCart();}
+async function placeOrder(){const user=auth.currentUser,ids=Object.keys(cart),address=val("orderAddress");if(!user)return msg("पहले Login करें।");if(!ids.length)return msg("Cart खाली है।");if(!address)return msg("डिलीवरी का पता लिखें।");try{const items=[];let total=0;for(const id of ids){const p=productsCache.find(x=>x.id===id);if(!p||Number(p.stock)<cart[id])throw new Error("किसी Product का Stock कम है।");items.push({productId:id,name:p.name,price:Number(p.price),qty:cart[id],sellerId:p.sellerId,shopName:p.shopName});total+=Number(p.price)*cart[id];}
+ const sellerIds=[...new Set(items.map(i=>i.sellerId))];await db.collection("orders").add({customerId:user.uid,customerName:currentProfile?.name||user.email,customerPhone:currentProfile?.phone||"",address,items,sellerIds,total,paymentMethod:"COD",status:"placed",deliveryPartnerId:"",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ cart={};$("cartCount").textContent="0";await loadShop();renderCart();await loadCustomerOrders();customerTab("myOrdersTab");msg("आपका Order सफलतापूर्वक दर्ज हो गया!");}catch(e){msg("Order नहीं हुआ: "+e.message);}}
+async function loadCustomerOrders(){try{const s=await db.collection("orders").where("customerId","==",auth.currentUser.uid).get();$("customerOrders").innerHTML=s.empty?"अभी कोई Order नहीं है।":s.docs.map(d=>orderCard(d.id,d.data(),false)).join("");}catch(e){$("customerOrders").textContent=e.message;}}
+async function addProduct(){const u=auth.currentUser,name=val("pName"),price=Number(val("pPrice")),stock=Number(val("pStock")),category=val("pCategory"),description=val("pDesc");if(!u||!name||price<=0||stock<0||!category)return msg("Product की जानकारी सही भरें।");try{const shop=await db.collection("shops").doc(u.uid).get();if(!shop.exists||shop.data().status!=="approved")return msg("दुकान Approved नहीं है।");await db.collection("products").add({sellerId:u.uid,shopName:shop.data().shopName,name,price,stock,category,description,status:"active",createdAt:firebase.firestore.FieldValue.serverTimestamp()});["pName","pPrice","pStock","pCategory","pDesc"].forEach(x=>$(x).value="");await loadSeller();msg("Product सेव हो गया।");}catch(e){msg("Product सेव नहीं हुआ: "+e.message);}}
+async function loadSeller(){const u=auth.currentUser;try{const app=await db.collection("sellerApplications").doc(u.uid).get(),shop=await db.collection("shops").doc(u.uid).get();const status=shop.exists?"approved":(app.exists?app.data().status:"pending");$("sellerStatus").textContent="दुकान की स्थिति: "+status;if(status!=="approved"){$("sellerWork").classList.add("hidden");return;}$("sellerWork").classList.remove("hidden");$("shopDetails").textContent=shop.data().shopName+" | "+shop.data().ownerName+" | "+shop.data().phone+" | "+shop.data().address;const ps=await db.collection("products").where("sellerId","==",u.uid).get();$("myProducts").innerHTML=ps.empty?"अभी कोई Product नहीं।":ps.docs.map(d=>`<div class="product"><b>${safe(d.data().name)}</b><p>₹${d.data().price} · Stock ${d.data().stock}</p><button class="red" onclick="deleteProduct('${d.id}')">Delete</button></div>`).join("");const os=await db.collection("orders").where("sellerIds","array-contains",u.uid).get();$("sellerOrders").innerHTML=os.empty?"अभी कोई Order नहीं है।":os.docs.map(d=>orderCard(d.id,d.data(),false)).join("");}catch(e){$("sellerStatus").textContent="लोड त्रुटि: "+e.message;}}
+async function deleteProduct(id){if(!confirm("क्या यह Product हटाना है?"))return;try{await db.collection("products").doc(id).delete();await loadSeller();msg("Product हटा दिया गया।");}catch(e){msg(e.message);}}
+async function loadDelivery(){const u=auth.currentUser;try{const a=await db.collection("deliveryApplications").doc(u.uid).get();const st=a.exists?a.data().status:"pending";$("deliveryStatus").textContent="आपकी स्थिति: "+st;if(st!=="approved"){$("deliveryWork").classList.add("hidden");return;}$("deliveryWork").classList.remove("hidden");const s=await db.collection("orders").where("deliveryPartnerId","==",u.uid).get();$("deliveryOrders").innerHTML=s.empty?"अभी कोई Order assign नहीं हुआ।":s.docs.map(d=>orderCard(d.id,d.data(),true)).join("");}catch(e){$("deliveryStatus").textContent=e.message;}}
+function orderCard(id,o,delivery){return `<div class="order"><b>Order #${safe(id.slice(0,7))}</b><p>${(o.items||[]).map(i=>safe(i.name)+" × "+i.qty).join("<br>")}</p><p>कुल: ₹${safe(o.total)} · ${safe(o.paymentMethod)} · स्थिति: <b>${safe(o.status)}</b></p><p>पता: ${safe(o.address)}</p>${delivery&&o.status!=="delivered"?`<button class="green" onclick="updateOrder('${id}','delivered')">Delivered Mark करें</button>`:""}</div>`;}
+async function updateOrder(id,status){try{await db.collection("orders").doc(id).update({status});await loadDelivery();msg("Order स्थिति अपडेट हुई।");}catch(e){msg(e.message);}}
+async function loadAdmin(){try{const [ss,ds,ps,os,us]=await Promise.all([db.collection("sellerApplications").get(),db.collection("deliveryApplications").get(),db.collection("products").get(),db.collection("orders").get(),db.collection("users").get()]);
+ $("sellerApplications").innerHTML=ss.empty?"कोई आवेदन नहीं।":ss.docs.map(d=>{const x=d.data();return `<div class="product"><b>${safe(x.shopName)} — ${safe(x.name||x.ownerName)}</b><p>${safe(x.email)} · ${safe(x.phone)} · ${safe(x.category)} · ${safe(x.status)}</p>${x.status==="pending"?`<div class="row"><button class="green" onclick="approveApp('seller','${d.id}',true)">Approve</button><button class="red" onclick="approveApp('seller','${d.id}',false)">Reject</button></div>`:""}</div>`}).join("");
+ $("deliveryApplications").innerHTML=ds.empty?"कोई आवेदन नहीं।":ds.docs.map(d=>{const x=d.data();return `<div class="product"><b>${safe(x.name)}</b><p>${safe(x.email)} · ${safe(x.phone)} · ${safe(x.status)}</p>${x.status==="pending"?`<div class="row"><button class="green" onclick="approveApp('delivery','${d.id}',true)">Approve</button><button class="red" onclick="approveApp('delivery','${d.id}',false)">Reject</button></div>`:""}</div>`}).join("");
+ $("adminProducts").innerHTML=ps.empty?"कोई Product नहीं।":ps.docs.map(d=>`<div class="product">${safe(d.data().name)} · ₹${safe(d.data().price)} · ${safe(d.data().status)}</div>`).join("");
+ $("adminOrders").innerHTML=os.empty?"कोई Order नहीं।":os.docs.map(d=>{const o=d.data();return `<div class="order"><b>Order ${safe(d.id.slice(0,7))}</b><p>${safe(o.customerName)} · ₹${safe(o.total)} · ${safe(o.status)}</p><p>${safe(o.address)}</p><select id="dp_${d.id}"><option value="">Delivery Partner चुनें</option>${ds.docs.filter(x=>x.data().status==="approved").map(x=>`<option value="${x.id}" ${o.deliveryPartnerId===x.id?"selected":""}>${safe(x.data().name)}</option>`).join("")}</select><button onclick="assignDelivery('${d.id}')">Delivery Assign करें</button><select id="st_${d.id}"><option>placed</option><option>processing</option><option>shipped</option><option>delivered</option><option>cancelled</option></select><button class="secondary" onclick="adminOrderStatus('${d.id}')">Status Update</button></div>`}).join("");
+ $("adminUsers").innerHTML=us.empty?"कोई User नहीं।":us.docs.map(d=>`<div class="product">${safe(d.data().name)} · ${safe(d.data().email)} · ${safe(d.data().role)} · ${safe(d.data().status)}</div>`).join("");
+ }catch(e){msg("Admin डेटा लोड नहीं हुआ: "+e.message);}}
+async function approveApp(role,id,yes){try{const col=role==="seller"?"sellerApplications":"deliveryApplications",app=await db.collection(col).doc(id).get(),d=app.data(),status=yes?"approved":"rejected";await db.collection(col).doc(id).update({status});await db.collection("users").doc(id).update({status});if(role==="seller"&&yes)await db.collection("shops").doc(id).set({ownerId:id,shopName:d.shopName,ownerName:d.ownerName||d.name,phone:d.phone,address:d.address,category:d.category,status:"approved"});await loadAdmin();msg("आवेदन "+(yes?"स्वीकार":"अस्वीकार")+" कर दिया गया।");}catch(e){msg("अपडेट नहीं हुआ: "+e.message);}}
+async function assignDelivery(id){const partner=val("dp_"+id);if(!partner)return msg("Delivery Partner चुनें।");try{await db.collection("orders").doc(id).update({deliveryPartnerId:partner,status:"assigned"});await loadAdmin();msg("Delivery Partner assign हो गया।");}catch(e){msg(e.message);}}
+async function adminOrderStatus(id){try{await db.collection("orders").doc(id).update({status:val("st_"+id)});await loadAdmin();msg("Order Status अपडेट हुआ।");}catch(e){msg(e.message);}}
+async function logout(){try{await auth.signOut();currentProfile=null;cart={};$("cartCount").textContent="0";home();msg("Logout हो गया।");}catch(e){msg(e.message);}}
+auth.getRedirectResult().catch(e=>msg("Google Login त्रुटि: "+e.message));
+auth.onAuthStateChanged(user=>{if(user&&user.emailVerified)routeUser(user);});
 </script>
-</body>
-</html>
+</body></html>
