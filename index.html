@@ -47,7 +47,12 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:17px 0}footer{text-align:center;
 <h3>नया Seller अकाउंट</h3><input id="sOwner" placeholder="दुकान मालिक का नाम"><input id="sShop" placeholder="दुकान का नाम"><input id="sPhone" placeholder="मोबाइल नंबर"><textarea id="sAddress" placeholder="दुकान का पूरा पता"></textarea><select id="sCategory"><option value="">दुकान की श्रेणी</option><option>किराना</option><option>कपड़े</option><option>इलेक्ट्रॉनिक्स</option><option>खाना और मिठाई</option><option>आइसक्रीम</option><option>अन्य</option></select><input id="sRegEmail" type="email" placeholder="Email"><input id="sRegPass" type="password" placeholder="Password"><button onclick="registerRole('seller')">Seller अकाउंट बनाएँ और आवेदन भेजें</button>
 <hr><h3>Seller Login</h3><input id="sEmail" type="email" placeholder="Email"><input id="sPass" type="password" placeholder="Password"><button onclick="login('sEmail','sPass')">Seller Login</button><button class="secondary" onclick="resetPass('sEmail')">Password भूल गए?</button><button class="secondary" onclick="home()">वापस</button>
 <div id="sellerAuthStatus" class="small"></div></div></section>
-
+​<input id="sPan" placeholder="PAN Number">
+​<input id="sGst" placeholder="GSTIN">
+​<input id="sBankHolder" placeholder="Account Holder Name">
+​<input id="sBankAccount" placeholder="Account Number">
+​<input id="sIfsc" placeholder="IFSC Code">
+​<input id="sUpi" placeholder="UPI ID">
 <section id="deliveryAuth" class="hidden"><div class="card"><h2>🚚 Delivery Partner</h2><p class="small">अकाउंट बनने के बाद Admin की मंजूरी जरूरी है।</p>
 <h3>नया अकाउंट</h3><input id="dName" placeholder="पूरा नाम"><input id="dPhone" placeholder="मोबाइल नंबर"><textarea id="dAddress" placeholder="पूरा पता"></textarea><input id="dRegEmail" type="email" placeholder="Email"><input id="dRegPass" type="password" placeholder="Password"><button onclick="registerRole('delivery')">Delivery अकाउंट बनाएँ</button>
 <hr><h3>Login</h3><input id="dEmail" type="email" placeholder="Email"><input id="dPass" type="password" placeholder="Password"><button onclick="login('dEmail','dPass')">Delivery Login</button><button class="secondary" onclick="resetPass('dEmail')">Password भूल गए?</button><button class="secondary" onclick="home()">वापस</button>
