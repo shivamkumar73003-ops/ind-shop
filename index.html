@@ -181,22 +181,61 @@ function addToCart(id){const p=productsCache.find(x=>x.id===id);if(!p)return;if(
 function renderCart(){const ids=Object.keys(cart);let total=0;$("cartItems").innerHTML=ids.length?ids.map(id=>{const p=productsCache.find(x=>x.id===id);if(!p)return"";const line=Number(p.price)*cart[id];total+=line;return `<div class="product"><b>${safe(p.name)}</b><p>₹${p.price} × ${cart[id]} = ₹${line}</p><div class="row"><button class="secondary" onclick="changeQty('${id}',-1)">−</button><button onclick="changeQty('${id}',1)">+</button><button class="red" onclick="removeCart('${id}')">हटाएँ</button></div></div>`}).join(""):"Cart खाली है।";$("cartTotal").innerHTML="<h3>कुल: ₹"+total+"</h3>";}
 function changeQty(id,n){const p=productsCache.find(x=>x.id===id);cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];else if(cart[id]>Number(p?.stock||0))cart[id]=Number(p.stock||0);$("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderCart();}
 function removeCart(id){delete cart[id];$("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderCart();}
-async function placeOrder(){const user=auth.currentUser,ids=Object.keys(cart),address=val("orderAddress");if(!user)return msg("पहले Login करें।");if(!ids.length)return msg("Cart खाली है।");if(!address)return msg("डिलीवरी का पता लिखें।");try{const items=[];let total=0;for(const id of ids){const p=productsCache.find(x=>x.id===id);if(!p||Number(p.stock)<cart[id])throw new Error("किसी Product का Stock कम है।");items.push({productId:id,name:p.name,price:Number(p.price),qty:cart[id],sellerId:p.sellerId,shopName:p.shopName});total+=Number(p.price)*cart[id];}
- const sellerIds=[...new Set(items.map(i=>i.sellerId))];await db.collection("orders").add({customerId:user.uid,customerName:currentProfile?.name||user.email,customerPhone:currentProfile?.phone||"",address,items,sellerIds,total,paymentMethod:"COD",status:"placed",deliveryPartnerId:"",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
- cart={};$("cartCount").textContent="0";await loadShop();renderCart();await loadCustomerOrders();customerTab("myOrdersTab");msg("आपका Order सफलतापूर्वक दर्ज हो गया!");}catch(e){msg("Order नहीं हुआ: "+e.message);}}
-async function loadCustomerOrders(){try{const s=await db.collection("orders").where("customerId","==",auth.currentUser.uid).get();$("customerOrders").innerHTML=s.empty?"अभी कोई Order नहीं है।":s.docs.map(d=>orderCard(d.id,d.data(),false)).join("");}catch(e){$("customerOrders").textContent=e.message;}}
-async function addProduct(){const u=auth.currentUser,name=val("pName"),price=Number(val("pPrice")),stock=Number(val("pStock")),category=val("pCategory"),description=val("pDesc");if(!u||!name||price<=0||stock<0||!category)return msg("Product की जानकारी सही भरें।");try{const shop=await db.collection("shops").doc(u.uid).get();if(!shop.exists||shop.data().status!=="approved")return msg("दुकान Approved नहीं है।");await db.collection("products").add({sellerId:u.uid,shopName:shop.data().shopName,name,price,stock,category,description,status:"active",createdAt:firebase.firestore.FieldValue.serverTimestamp()});["pName","pPrice","pStock","pCategory","pDesc"].forEach(x=>$(x).value="");await loadSeller();msg("Product सेव हो गया।");}catch(e){msg("Product सेव नहीं हुआ: "+e.message);}}
-async function loadSeller(){const u=auth.currentUser;try{const app=await db.collection("sellerApplications").doc(u.uid).get(),shop=await db.collection("shops").doc(u.uid).get();const status=shop.exists?"approved":(app.exists?app.data().status:"pending");$("sellerStatus").textContent="दुकान की स्थिति: "+status;if(status!=="approved"){$("sellerWork").classList.add("hidden");return;}$("sellerWork").classList.remove("hidden");$("shopDetails").textContent=shop.data().shopName+" | "+shop.data().ownerName+" | "+shop.data().phone+" | "+shop.data().address;const ps=await db.collection("products").where("sellerId","==",u.uid).get();$("myProducts").innerHTML=ps.empty?"अभी कोई Product नहीं।":ps.docs.map(d=>`<div class="product"><b>${safe(d.data().name)}</b><p>₹${d.data().price} · Stock ${d.data().stock}</p><button class="red" onclick="deleteProduct('${d.id}')">Delete</button></div>`).join("");const os=await db.collection("orders").where("sellerIds","array-contains",u.uid).get();$("sellerOrders").innerHTML=os.empty?"अभी कोई Order नहीं है।":os.docs.map(d=>orderCard(d.id,d.data(),false)).join("");}catch(e){$("sellerStatus").textContent="लोड त्रुटि: "+e.message;}}
-async function deleteProduct(id){if(!confirm("क्या यह Product हटाना है?"))return;try{await db.collection("products").doc(id).delete();await loadSeller();msg("Product हटा दिया गया।");}catch(e){msg(e.message);}}
-async function loadDelivery(){const u=auth.currentUser;try{const a=await db.collection("deliveryApplications").doc(u.uid).get();const st=a.exists?a.data().status:"pending";$("deliveryStatus").textContent="आपकी स्थिति: "+st;if(st!=="approved"){$("deliveryWork").classList.add("hidden");return;}$("deliveryWork").classList.remove("hidden");const s=await db.collection("orders").where("deliveryPartnerId","==",u.uid).get();$("deliveryOrders").innerHTML=s.empty?"अभी कोई Order assign नहीं हुआ।":s.docs.map(d=>orderCard(d.id,d.data(),true)).join("");}catch(e){$("deliveryStatus").textContent=e.message;}}
-function orderCard(id,o,delivery){return `<div class="order"><b>Order #${safe(id.slice(0,7))}</b><p>${(o.items||[]).map(i=>safe(i.name)+" × "+i.qty).join("<br>")}</p><p>कुल: ₹${safe(o.total)} · ${safe(o.paymentMethod)} · स्थिति: <b>${safe(o.status)}</b></p><p>पता: ${safe(o.address)}</p>${delivery&&o.status!=="delivered"?`<button class="green" onclick="updateOrder('${id}','delivered')">Delivered Mark करें</button>`:""}</div>`;}
-async function updateOrder(id,status){try{await db.collection("orders").doc(id).update({status});await loadDelivery();msg("Order स्थिति अपडेट हुई।");}catch(e){msg(e.message);}}
-async function loadAdmin(){try{const [ss,ds,ps,os,us]=await Promise.all([db.collection("sellerApplications").get(),db.collection("deliveryApplications").get(),db.collection("products").get(),db.collection("orders").get(),db.collection("users").get()]);
- $("sellerApplications").innerHTML=ss.empty?"कोई आवेदन नहीं।":ss.docs.map(d=>{const x=d.data();return `<div class="product"><b>${safe(x.shopName)} — ${safe(x.name||x.ownerName)}</b><p>${safe(x.email)} · ${safe(x.phone)} · ${safe(x.category)} · ${safe(x.status)}</p>${x.status==="pending"?`<div class="row"><button class="green" onclick="approveApp('seller','${d.id}',true)">Approve</button><button class="red" onclick="approveApp('seller','${d.id}',false)">Reject</button></div>`:""}</div>`}).join("");
- $("deliveryApplications").innerHTML=ds.empty?"कोई आवेदन नहीं।":ds.docs.map(d=>{const x=d.data();return `<div class="product"><b>${safe(x.name)}</b><p>${safe(x.email)} · ${safe(x.phone)} · ${safe(x.status)}</p>${x.status==="pending"?`<div class="row"><button class="green" onclick="approveApp('delivery','${d.id}',true)">Approve</button><button class="red" onclick="approveApp('delivery','${d.id}',false)">Reject</button></div>`:""}</div>`}).join("");
- $("adminProducts").innerHTML=ps.empty?"कोई Product नहीं।":ps.docs.map(d=>`<div class="product">${safe(d.data().name)} · ₹${safe(d.data().price)} · ${safe(d.data().status)}</div>`).join("");
- $("adminOrders").innerHTML=os.empty?"कोई Order नहीं।":os.docs.map(d=>{const o=d.data();return `<div class="order"><b>Order ${safe(d.id.slice(0,7))}</b><p>${safe(o.customerName)} · ₹${safe(o.total)} · ${safe(o.status)}</p><p>${safe(o.address)}</p><select id="dp_${d.id}"><option value="">Delivery Partner चुनें</option>${ds.docs.filter(x=>x.data().status==="approved").map(x=>`<option value="${x.id}" ${o.deliveryPartnerId===x.id?"selected":""}>${safe(x.data().name)}</option>`).join("")}</select><button onclick="assignDelivery('${d.id}')">Delivery Assign करें</button><select id="st_${d.id}"><option>placed</option><option>processing</option><option>shipped</option><option>delivered</option><option>cancelled</option></select><button class="secondary" onclick="adminOrderStatus('${d.id}')">Status Update</button></div>`}).join("");
- $("adminUsers").innerHTML=us.empty?"कोई User नहीं।":us.docs.map(d=>`<div class="product">${safe(d.data().name)} · ${safe(d.data().email)} · ${safe(d.data().role)} · ${safe(d.data().status)}</div>`).join("");
+async function placeOrder() {
+  const user = auth.currentUser;
+  const IDs = Object.keys(cart);
+  const address = val("orderAddress");
+
+  if (!user) return msg("पहले Login करें।");
+  if (!IDs.length) return msg("Cart खाली है।");
+  if (!address) return msg("डिलीवरी का पता लिखें।");
+
+  try {
+    let total = 0;
+    const items = IDs.map(id => {
+      const p = productsCache.find(x => x.id === id);
+      if (!p) return null;
+      const line = Number(p.price) * cart[id];
+      total += line;
+      return {
+        productId: id,
+        name: p.name,
+        price: Number(p.price),
+        qty: cart[id],
+        lineTotal: line,
+        sellerId: p.sellerId || "",
+        shopName: p.shopName || ""
+      };
+    }).filter(Boolean);
+
+    const grossTotal = total;
+    const platformFeeRate = 0.05; // 5% commission
+    const platformFee = Number((grossTotal * platformFeeRate).toFixed(2));
+    const netPayout = Number((grossTotal - platformFee).toFixed(2));
+
+    await db.collection("orders").add({
+      customerId: user.uid,
+      customerName: currentProfile?.name || user.email,
+      customerPhone: currentProfile?.phone || "",
+      address: address,
+      items: items,
+      grossTotal: grossTotal,
+      platformFeeRate: platformFeeRate,
+      platformFee: platformFee,
+      netPayout: netPayout,
+      status: "Pending",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    cart = {};
+    if (typeof renderCart === "function") renderCart();
+    msg("ऑर्डर सफलतापूर्वक प्लेस हो गया!");
+  } catch (err) {
+    console.error(err);
+    msg("ऑर्डर प्लेस करने में दिक्कत आई: " + err.message);
+  }
+}
+
  }catch(e){msg("Admin डेटा लोड नहीं हुआ: "+e.message);}}
 async function approveApp(role,id,yes){try{const col=role==="seller"?"sellerApplications":"deliveryApplications",app=await db.collection(col).doc(id).get(),d=app.data(),status=yes?"approved":"rejected";await db.collection(col).doc(id).update({status});await db.collection("users").doc(id).update({status});if(role==="seller"&&yes)await db.collection("shops").doc(id).set({ownerId:id,shopName:d.shopName,ownerName:d.ownerName||d.name,phone:d.phone,address:d.address,category:d.category,status:"approved"});await loadAdmin();msg("आवेदन "+(yes?"स्वीकार":"अस्वीकार")+" कर दिया गया।");}catch(e){msg("अपडेट नहीं हुआ: "+e.message);}}
 async function assignDelivery(id){const partner=val("dp_"+id);if(!partner)return msg("Delivery Partner चुनें।");try{await db.collection("orders").doc(id).update({deliveryPartnerId:partner,status:"assigned"});await loadAdmin();msg("Delivery Partner assign हो गया।");}catch(e){msg(e.message);}}
