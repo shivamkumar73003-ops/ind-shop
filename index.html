@@ -339,7 +339,38 @@ async function updateApplication(id,d,approved){
     await loadApplications();
   }catch(e){message("स्थिति अपडेट नहीं हुई: "+e.message);}
 }
+async function loadSellerDashboard(){
+  const user=auth.currentUser;
+  const box=document.getElementById("sellerShopInfo");
 
+  if(!user){
+    box.textContent="पहले Login करें।";
+    return;
+  }
+
+  box.textContent="दुकान की जानकारी लोड हो रही है...";
+
+  try{
+    const doc=await db.collection("shops").doc(user.uid).get();
+
+    if(!doc.exists){
+      box.textContent="आपकी दुकान की जानकारी नहीं मिली। Admin से संपर्क करें।";
+      return;
+    }
+
+    const shop=doc.data();
+
+    box.textContent=
+      "दुकान: "+(shop.shopName||"")+
+      "\nमालिक: "+(shop.ownerName||"")+
+      "\nमोबाइल: "+(shop.phone||"")+
+      "\nपता: "+(shop.address||"")+
+      "\nश्रेणी: "+(shop.category||"")+
+      "\nस्थिति: "+(shop.status||"");
+  }catch(e){
+    box.textContent="जानकारी लोड नहीं हुई: "+e.message;
+  }
+}
 async function logoutUser(){
   try{await auth.signOut();message("Logout हो गया।");}
   catch(e){message(e.message);}
