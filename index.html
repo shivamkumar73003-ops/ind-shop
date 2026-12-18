@@ -97,15 +97,66 @@ function home(){show("welcome")}
 function val(id){return $(id).value.trim()}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dateText(ts){try{return ts&&ts.toDate?ts.toDate().toLocaleString("hi-IN"):"";}catch(e){return "";}}
-async function registerRole(role){
- let email="",password="",data={role,createdAt:firebase.firestore.FieldValue.serverTimestamp(),status:role==="customer"?"active":"pending"};
- if(role==="customer"){email=val("cRegEmail");password=$("cRegPass").value;data.name=val("cName");data.phone=val("cPhone");data.address=val("cAddress");}
- if(role==="seller"){email=val("sRegEmail");password=$("sRegPass").value;data.name=val("sOwner");data.shopName=val("sShop");data.phone=val("sPhone");data.address=val("sAddress");data.category=val("sCategory");}
- if(role==="delivery"){email=val("dRegEmail");password=$("dRegPass").value;data.name=val("dName");data.phone=val("dPhone");data.address=val("dAddress");}
- if(!email||password.length<6||!data.name||!data.phone||(role==="seller"&&(!data.shopName||!data.address||!data.category))||(role==="customer"&&!data.address)||(role==="delivery"&&!data.address))return msg("सभी जानकारी भरें। Password कम से कम 6 अक्षर का हो।");
- try{const cr=await auth.createUserWithEmailAndPassword(email,password);await db.collection("users").doc(cr.user.uid).set({...data,email:email.toLowerCase()});if(role==="seller")await db.collection("sellerApplications").doc(cr.user.uid).set({...data,ownerId:cr.user.uid,email:email.toLowerCase()});if(role==="delivery")await db.collection("deliveryApplications").doc(cr.user.uid).set({...data,ownerId:cr.user.uid,email:email.toLowerCase()});await cr.user.sendEmailVerification();await auth.signOut();msg("अकाउंट बन गया। Email verify करें, फिर Login करें। आवेदन Admin की मंजूरी के लिए भेज दिया गया है।");}
- catch(e){msg("Registration त्रुटि: "+e.message);}
+async function registerRole(role) {
+  let email = "", password = "", data = {
+    role,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    status: role === "customer" ? "active" : "pending"
+  };
+
+  if (role === "customer") {
+    email = val("cRegEmail");
+    password = $("cRegPass").value;
+    data.name = val("cName");
+    data.phone = val("cPhone");
+  }
+
+  if (role === "seller") {
+    email = val("sRegEmail");
+    password = $("sRegPass").value;
+    data.name = val("sOwner");
+    data.shopName = val("sShop");
+    data.address = val("sAddress");
+    data.category = val("sCategory");
+    // KYC और बैंक डिटेल्स (HTML फॉर्म में इनके input IDs सुनिश्चित करें)
+    data.panNumber = val("sPan");
+    data.gstNumber = val("sGst");
+    data.aadhaarNumber = val("sAadhaar");
+    data.bankAccountHolder = val("sBankHolder");
+    data.bankAccountNumber = val("sBankAccount");
+    data.ifscCode = val("sIfsc");
+    data.upiId = val("sUpi");
+  }
+
+  if (role === "delivery") {
+    email = val("dRegEmail");
+    password = $("dRegPass").value;
+    data.name = val("dName");
+    data.phone = val("dPhone");
+  }
+
+  if (!email || password.length &lt; 6 || !data.name || !data.phone ||
+      (role === "seller" &amp;&amp; (!data.shopName || !data.address || !data.category || !data.panNumber || !data.bankAccountNumber || !data.ifscCode))) {
+    return msg("सभी आवश्यक फ़ील्ड भरें (Password कम से कम 6 अक्षर का हो)");
+  }
+
+  try {
+    const cr = await auth.createUserWithEmailAndPassword(email, password);
+    await db.collection("users").doc(cr.user.uid).set(data);
+    if (role === "seller") {
+      await db.collection("sellerApplications").doc(cr.user.uid).set({
+        uid: cr.user.uid,
+        email,
+        ...data
+      });
+    }
+    await cr.user.sendEmailVerification();
+    msg("रजिस्ट्रेशन सफल! कृपया अपना Email verify करें।");
+  } catch (e) {
+    msg("Registration त्रुटि: " + e.message);
+  }
 }
+
 async function login(emailId,passId){try{const r=await auth.signInWithEmailAndPassword(val(emailId),$(passId).value);if(!r.user.emailVerified){await auth.signOut();return msg("पहले Email verification link खोलकर Email verify करें।");}await routeUser(r.user);}catch(e){msg("Login त्रुटि: "+e.message);}}
 async function adminLogin(){if(val("aEmail").toLowerCase()!==ADMIN_EMAIL)return msg("Admin Email गलत है।");if(!$("aPass").value)return msg("Password डालें।");try{const r=await auth.signInWithEmailAndPassword(val("aEmail"),$("aPass").value);if(!r.user.emailVerified){await auth.signOut();return msg("पहले Admin Email verify करें।");}await routeUser(r.user);}catch(e){msg("Admin Login त्रुटि: "+e.message);}}
 async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){msg("Google Login त्रुटि: "+e.message);}}
